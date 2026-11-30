@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Header from "../components/Header";
+import LandingPageCTA from "../components/LandingPageCTA";
 
 export default function Home() {
   return (
@@ -33,12 +34,11 @@ export default function Home() {
 
             {/* Call-to-action buttons */}
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <Link
-                href="/sign-up"
-                className="rounded-full bg-[#805B91] px-8 py-4 text-center text-sm font-semibold text-white shadow-lg shadow-[#805B91]/20 transition hover:-translate-y-0.5 hover:bg-[#684477]"
-              >
-                Get started
-              </Link>
+
+          <LandingPageCTA
+           guestLabel="Get started"
+           className="rounded-full bg-[#805B91] px-8 py-4 text-center text-sm font-semibold text-white shadow-lg shadow-[#805B91]/20 transition hover:-translate-y-0.5 hover:bg-[#684477]"
+          />
 
               <Link
                 href="#about"
@@ -181,12 +181,11 @@ export default function Home() {
               pregnancy journey with eha-natal.
             </p>
 
-            <Link
-              href="/sign-up"
-              className="mt-8 inline-block rounded-full bg-white px-8 py-4 text-sm font-bold text-[#684477] transition hover:bg-[#F5EDF7]"
-            >
-              Create your account
-            </Link>
+           <LandingPageCTA
+            guestLabel="Create your account"
+            className="mt-8 inline-block rounded-full bg-white px-8 py-4 text-sm font-bold text-[#684477] transition hover:bg-[#F5EDF7]"
+            />
+
           </div>
         </section>
       </main>

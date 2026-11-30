@@ -54,20 +54,27 @@ export default function Header({
           ))}
         </div>
 
-        {/* Desktop authentication buttons */}
-        <div className="hidden items-center gap-3 md:flex">
-          {status === "authenticated" && (
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="rounded-full bg-[#805B91] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#684477]"
-            >
-              Sign out
-            </button>
-          )}
+ {status === "authenticated" && (
+  <div className="flex items-center gap-2">
+    <Link
+      href="/dashboard"
+      className="rounded-full border border-[#805B91] px-5 py-2.5 text-sm font-semibold text-[#684477] transition hover:bg-[#F5EDF7]"
+    >
+      Dashboard
+    </Link>
+
+    <button
+      type="button"
+      onClick={handleSignOut}
+      className="rounded-full bg-[#805B91] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#684477]"
+    >
+      Sign out
+    </button>
+  </div>
+)}
 
           {status === "unauthenticated" && (
-            <>
+            <div className="flex items-center gap-2">
               <Link
                 href="/sign-in"
                 className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#684477] transition hover:bg-[#F5EDF7]"
@@ -81,9 +88,8 @@ export default function Header({
               >
                 Sign up
               </Link>
-            </>
+            </div>
           )}
-        </div>
 
         {/* Mobile menu button */}
         <button
@@ -143,16 +149,25 @@ export default function Header({
             ))}
 
             <div className="flex gap-3 border-t border-[#F0E8EF] pt-5">
-              {status === "authenticated" && (
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  className="flex-1 rounded-full bg-[#805B91] px-4 py-3 text-center text-sm font-semibold text-white"
-                >
-                  Sign out
-                </button>
-              )}
+ {status === "authenticated" && (
+  <>
+    <Link
+      href="/dashboard"
+      onClick={closeMenu}
+      className="flex-1 rounded-full border border-[#805B91] px-4 py-3 text-center text-sm font-semibold text-[#684477]"
+    >
+      Dashboard
+    </Link>
 
+    <button
+      type="button"
+      onClick={handleSignOut}
+      className="flex-1 rounded-full bg-[#805B91] px-4 py-3 text-center text-sm font-semibold text-white"
+    >
+      Sign out
+    </button>
+  </>
+)}
               {status === "unauthenticated" && (
                 <>
                   <Link
