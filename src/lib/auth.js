@@ -47,6 +47,7 @@ export const authOptions = {
           id: String(user.id),
           name: `${user.firstName} ${user.lastName}`,
           email: user.email,
+          isAdmin: user.isUserAdmin,
         };
       },
     }),
@@ -64,6 +65,7 @@ export const authOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
+        token.isAdmin = user.isAdmin;
       }
 
       return token;
@@ -72,6 +74,7 @@ export const authOptions = {
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id;
+        session.user.isAdmin = token.isAdmin;
       }
 
       return session;

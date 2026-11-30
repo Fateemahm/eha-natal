@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { signIn } from "next-auth/react";
+import { getSession, signIn } from "next-auth/react";
 import { Eye, EyeOff } from "lucide-react";
 import Header from "@/components/Header";
 
@@ -37,7 +37,9 @@ export default function SignInPage() {
         return;
       }
 
-      router.replace("/dashboard");
+
+      const session = await getSession();
+      router.replace(session?.user?.isAdmin ? "/admin" : "/dashboard");
       router.refresh();
 
     } catch (error) {

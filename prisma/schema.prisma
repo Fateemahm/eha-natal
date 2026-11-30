@@ -13,11 +13,13 @@ model User {
   firstName    String
   lastName     String?
   password     String
+  isUserAdmin  Boolean @default(false)
   createdAt    DateTime      @default(now())
   updatedAt    DateTime      @updatedAt()
   profile      UserProfile?
   appointments Appointment[]
 }
+
 
 model UserProfile {
   id               String  @id @default(cuid())
@@ -49,22 +51,12 @@ enum AppointmentStatus {
 model State {
   id        String   @id @default(cuid())
   name      String   @unique
-  lgas      LGA[]
+  createdBy String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-}
-
-model LGA {
-  id         String               @id @default(cuid())
-  name       String
-  stateId    String
-  state      State                @relation(fields: [stateId], references: [id])
   facilities HealthcareFacility[]
-  createdAt  DateTime             @default(now())
-  updatedAt  DateTime             @updatedAt
-
-  @@unique([name, stateId])
 }
+
 
 model HealthcareFacility {
   id        String            @id @default(cuid())
@@ -72,68 +64,25 @@ model HealthcareFacility {
   address   String?
   phone     String?
   email     String?
-  lgaId     String
-  lga       LGA               @relation(fields: [lgaId], references: [id])
-  services  FacilityService[]
+  stateId   String
+  state     State @relation(fields:[stateId],  references:[id] )
+  appointments Appointment[]
   createdAt DateTime          @default(now())
   updatedAt DateTime          @updatedAt
-}
-
-model AppointmentService {
-  id          String            @id @default(cuid())
-  name        String            @unique
-  description String?
-  facilities  FacilityService[]
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
-}
-
-model FacilityService {
-  id         String @id @default(cuid())
-  facilityId String
-  serviceId  String
-
-  facility HealthcareFacility @relation(fields: [facilityId], references: [id])
-  service  AppointmentService @relation(fields: [serviceId], references: [id])
-  slots    AppointmentSlot[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@unique([facilityId, serviceId])
-}
-
-model AppointmentSlot {
-  id                String          @id @default(cuid())
-  facilityServiceId String
-  facilityService   FacilityService @relation(fields: [facilityServiceId], references: [id])
-
-  startAt     DateTime
-  endAt       DateTime
-  capacity    Int      @default(1)
-  bookedCount Int      @default(0)
-  isActive    Boolean  @default(true)
-
-  appointments Appointment[]
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
-
-  @@index([facilityServiceId, startAt])
 }
 
 model Appointment {
-  id     String @id @default(cuid())
-  userId String
-  slotId String
+  id         String             @id @default(cuid())
+  userId     String
+  user       User               @relation(fields: [userId], references: [id])
+  facilityId String
+  facility   HealthcareFacility @relation(fields: [facilityId], references: [id])
+  startAt    DateTime
+  endAt      DateTime
+  status     AppointmentStatus  @default(BOOKED)
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
 
-  user User            @relation(fields: [userId], references: [id])
-  slot AppointmentSlot @relation(fields: [slotId], references: [id])
-
-  status    AppointmentStatus @default(BOOKED)
-  notes     String?
-  createdAt DateTime          @default(now())
-  updatedAt DateTime          @updatedAt
-
-  @@unique([userId, slotId])
+  @@index([facilityId, startAt])
   @@index([userId, status])
 }
